@@ -1,0 +1,500 @@
+/**
+ * Accessibility Options Plugin Styles
+ *
+ * @package     local_access
+ * @copyright   2026 Tom
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/* ===========================================================================
+   ACCESSIBILITY TOOLBAR BUTTON
+   =========================================================================== */
+
+.local-access-toolbar {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Hide on scroll down (mobile only) */
+@media (max-width: 767px) {
+    .local-access-toolbar.hidden {
+        opacity: 0;
+        transform: translateY(-100%);
+        pointer-events: none;
+    }
+}
+
+.local-access-toolbar-button {
+    pointer-events: auto;
+    width: 48px;
+    height: 48px;
+    min-width: 48px; /* WCAG 2.5.8 - 24x24 minimum, 48x48 recommended */
+    border-radius: 50%;
+    background-color: #0f6cbf;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.local-access-toolbar-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    background-color: #0a528a;
+}
+
+.local-access-toolbar-button:focus {
+    outline: 3px solid #ffcc00;
+    outline-offset: 2px;
+}
+
+.local-access-toolbar-button i {
+    font-size: 1.5rem;
+}
+
+/* ===========================================================================
+   MODAL CONTENT - TABBED INTERFACE
+   =========================================================================== */
+
+.local-access-modal-container {
+    display: flex;
+    min-height: 400px;
+    gap: 1.5rem;
+}
+
+/* Vertical tabs navigation */
+.local-access-tabs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 180px;
+    border-right: 1px solid #dee2e6;
+    padding-right: 1rem;
+}
+
+.local-access-tabs-nav button[role="tab"] {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #495057;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.local-access-tabs-nav button[role="tab"]:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.local-access-tabs-nav button[role="tab"][aria-selected="true"] {
+    background-color: #0f6cbf;
+    color: #fff;
+}
+
+.local-access-tabs-nav button[role="tab"][aria-selected="true"]::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 100%;
+    background-color: #0f6cbf;
+}
+
+.local-access-tabs-nav button[role="tab"]:focus {
+    outline: 3px solid #ffcc00;
+    outline-offset: 2px;
+}
+
+/* Tab panels */
+.local-access-tabs-content {
+    flex: 1;
+    padding-left: 1rem;
+}
+
+.local-access-tabs-content > div[role="tabpanel"] {
+    display: none;
+}
+
+.local-access-tabs-content > div[role="tabpanel"]:not([hidden]) {
+    display: block;
+}
+
+/* Mobile responsive tabs */
+@media (max-width: 767px) {
+    .local-access-modal-container {
+        flex-direction: column;
+    }
+
+    .local-access-tabs-nav {
+        flex-direction: row;
+        min-width: auto;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        padding-right: 0;
+        padding-bottom: 1rem;
+        overflow-x: auto;
+    }
+
+    .local-access-tabs-nav button[role="tab"] {
+        white-space: nowrap;
+    }
+
+    .local-access-tabs-nav button[role="tab"][aria-selected="true"]::before {
+        display: none;
+    }
+
+    .local-access-tabs-content {
+        padding-left: 0;
+        padding-top: 1rem;
+    }
+}
+
+/* ===========================================================================
+   FORM CONTROLS WITHIN TABS
+   =========================================================================== */
+
+.local-access-settings-group {
+    margin-bottom: 2rem;
+}
+
+.local-access-settings-group:last-child {
+    margin-bottom: 0;
+}
+
+.local-access-settings-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #212529;
+}
+
+.local-access-settings-group .form-text {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Theme selection grid */
+.local-access-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.local-access-theme-option {
+    position: relative;
+}
+
+.local-access-theme-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.local-access-theme-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.local-access-theme-label:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.local-access-theme-radio:checked + .local-access-theme-label {
+    border-color: #0f6cbf;
+    background-color: rgba(15, 108, 191, 0.1);
+}
+
+.local-access-theme-radio:focus + .local-access-theme-label {
+    outline: 3px solid #ffcc00;
+    outline-offset: 2px;
+}
+
+.local-access-theme-preview {
+    width: 80px;
+    height: 60px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ccc;
+}
+
+/* Theme Previews */
+.local-access-theme-preview[data-theme="default"] {
+    background-color: #fff;
+    color: #000;
+}
+
+.local-access-theme-preview[data-theme="high_contrast_dark"] {
+    background-color: #000;
+    color: #fff;
+}
+
+.local-access-theme-preview[data-theme="high_contrast_light"] {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+}
+
+.local-access-theme-preview[data-theme="high_contrast_yellow"] {
+    background-color: #ffeb3b;
+    color: #000;
+}
+
+.local-access-theme-preview[data-theme="low_light"] {
+    background-color: #2e2e2e;
+    color: #e0e0e0;
+}
+
+.local-access-theme-preview[data-theme="inverted"] {
+    background: linear-gradient(135deg, #000 50%, #fff 50%);
+    color: #888;
+}
+
+.local-access-theme-name {
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* ===========================================================================
+   ACCESSIBILITY THEME STYLES
+   =========================================================================== */
+
+/* High Contrast Dark Theme */
+html[data-accessibility-theme="high_contrast_dark"] {
+    --access-bg-color: #000;
+    --access-text-color: #fff;
+    --access-link-color: #4fc3f7;
+    --access-border-color: #fff;
+}
+
+html[data-accessibility-theme="high_contrast_dark"] body {
+    background-color: var(--access-bg-color) !important;
+    color: var(--access-text-color) !important;
+}
+
+html[data-accessibility-theme="high_contrast_dark"] a {
+    color: var(--access-link-color) !important;
+}
+
+html[data-accessibility-theme="high_contrast_dark"] .navbar,
+html[data-accessibility-theme="high_contrast_dark"] .card,
+html[data-accessibility-theme="high_contrast_dark"] .modal-content,
+html[data-accessibility-theme="high_contrast_dark"] .dropdown-menu {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+html[data-accessibility-theme="high_contrast_dark"] input,
+html[data-accessibility-theme="high_contrast_dark"] select,
+html[data-accessibility-theme="high_contrast_dark"] textarea {
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+    border-color: #fff !important;
+}
+
+/* High Contrast Light Theme */
+html[data-accessibility-theme="high_contrast_light"] {
+    --access-bg-color: #fff;
+    --access-text-color: #000;
+    --access-link-color: #0000ee;
+    --access-border-color: #000;
+}
+
+html[data-accessibility-theme="high_contrast_light"] body {
+    background-color: var(--access-bg-color) !important;
+    color: var(--access-text-color) !important;
+}
+
+html[data-accessibility-theme="high_contrast_light"] a {
+    color: var(--access-link-color) !important;
+    font-weight: bold;
+}
+
+html[data-accessibility-theme="high_contrast_light"] .navbar,
+html[data-accessibility-theme="high_contrast_light"] .card,
+html[data-accessibility-theme="high_contrast_light"] .modal-content,
+html[data-accessibility-theme="high_contrast_light"] .dropdown-menu {
+    background-color: #fff !important;
+    color: #000 !important;
+    border-color: #000 !important;
+    border-width: 2px !important;
+}
+
+/* High Contrast Yellow Theme */
+html[data-accessibility-theme="high_contrast_yellow"] {
+    --access-bg-color: #ffeb3b;
+    --access-text-color: #000;
+    --access-link-color: #0d47a1;
+}
+
+html[data-accessibility-theme="high_contrast_yellow"] body {
+    background-color: var(--access-bg-color) !important;
+    color: var(--access-text-color) !important;
+}
+
+html[data-accessibility-theme="high_contrast_yellow"] a {
+    color: var(--access-link-color) !important;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+html[data-accessibility-theme="high_contrast_yellow"] .navbar,
+html[data-accessibility-theme="high_contrast_yellow"] .card,
+html[data-accessibility-theme="high_contrast_yellow"] .modal-content,
+html[data-accessibility-theme="high_contrast_yellow"] .dropdown-menu {
+    background-color: #fff9c4 !important;
+    color: #000 !important;
+    border-color: #000 !important;
+}
+
+/* Low Light Theme */
+html[data-accessibility-theme="low_light"] {
+    --access-bg-color: #2e2e2e;
+    --access-text-color: #e0e0e0;
+    --access-link-color: #81d4fa;
+}
+
+html[data-accessibility-theme="low_light"] body {
+    background-color: var(--access-bg-color) !important;
+    color: var(--access-text-color) !important;
+}
+
+html[data-accessibility-theme="low_light"] a {
+    color: var(--access-link-color) !important;
+}
+
+html[data-accessibility-theme="low_light"] .navbar,
+html[data-accessibility-theme="low_light"] .card,
+html[data-accessibility-theme="low_light"] .modal-content,
+html[data-accessibility-theme="low_light"] .dropdown-menu {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border-color: #555 !important;
+}
+
+html[data-accessibility-theme="low_light"] input,
+html[data-accessibility-theme="low_light"] select,
+html[data-accessibility-theme="low_light"] textarea {
+    background-color: #3a3a3a !important;
+    color: #e0e0e0 !important;
+    border-color: #555 !important;
+}
+
+/* Inverted Theme (CSS Filter) */
+html[data-accessibility-theme="inverted"] {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-accessibility-theme="inverted"] img,
+html[data-accessibility-theme="inverted"] video,
+html[data-accessibility-theme="inverted"] iframe {
+    filter: invert(1) hue-rotate(180deg); /* Re-invert media */
+}
+
+/* ===========================================================================
+   DYSLEXIA-FRIENDLY FONT
+   =========================================================================== */
+
+/* OpenDyslexic font will be loaded from font files */
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url([[pix:local_access|fonts/OpenDyslexic-Regular]]) format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url([[pix:local_access|fonts/OpenDyslexic-Bold]]) format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+html[data-accessibility-dyslexia="true"] body,
+html[data-accessibility-dyslexia="true"] body * {
+    font-family: 'OpenDyslexic', Arial, sans-serif !important;
+}
+
+/* ===========================================================================
+   UNDERLINE LINKS
+   =========================================================================== */
+
+html[data-accessibility-underline-links="true"] a {
+    text-decoration: underline !important;
+}
+
+html[data-accessibility-underline-links="true"] a:hover {
+    text-decoration: underline !important;
+    font-weight: bold;
+}
+
+/* ===========================================================================
+   ENHANCED FOCUS INDICATORS
+   =========================================================================== */
+
+html[data-accessibility-enhanced-focus="true"] *:focus {
+    outline: 3px solid #ffcc00 !important;
+    outline-offset: 2px !important;
+}
+
+html[data-accessibility-enhanced-focus="true"] button:focus,
+html[data-accessibility-enhanced-focus="true"] a:focus,
+html[data-accessibility-enhanced-focus="true"] input:focus,
+html[data-accessibility-enhanced-focus="true"] select:focus,
+html[data-accessibility-enhanced-focus="true"] textarea:focus {
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.5) !important;
+}
+
+/* ===========================================================================
+   ENSURE SUFFICIENT CONTRAST FOR ALL THEMES
+   =========================================================================== */
+
+@media (prefers-contrast: high) {
+    .local-access-toolbar-button {
+        border-width: 3px;
+    }
+}
+
+/* ===========================================================================
+   RESPONSIVE ADJUSTMENTS
+   =========================================================================== */
+
+@media (max-width: 767px) {
+    .local-access-theme-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .local-access-toolbar-button {
+        width: 56px;
+        height: 56px;
+    }
+}

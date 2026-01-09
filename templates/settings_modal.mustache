@@ -1,0 +1,204 @@
+{{!
+    Accessibility settings modal body with vertical tabs
+
+    Context variables:
+    * themes - Array of theme objects: {key, name, description, enabled, selected}
+    * fontsizes - Array of font size options: {key, name, selected}
+    * linespacings - Array of line spacing options: {key, name, selected}
+    * currentPrefs - Current preference values
+    * dyslexiaEnabled - Whether dyslexia font is enabled
+}}
+
+<div class="local-access-modal-container">
+
+    <!-- Vertical tabs navigation -->
+    <nav class="local-access-tabs-nav" role="tablist" aria-label="{{#str}}settings_heading, local_access{{/str}}">
+        <button role="tab"
+                aria-selected="true"
+                aria-controls="panel-colors"
+                id="tab-colors"
+                data-tab="colors"
+                tabindex="0">
+            {{#str}}tab_colors, local_access{{/str}}
+        </button>
+        <button role="tab"
+                aria-selected="false"
+                aria-controls="panel-text"
+                id="tab-text"
+                data-tab="text"
+                tabindex="-1">
+            {{#str}}tab_text, local_access{{/str}}
+        </button>
+        <button role="tab"
+                aria-selected="false"
+                aria-controls="panel-features"
+                id="tab-features"
+                data-tab="features"
+                tabindex="-1">
+            {{#str}}tab_features, local_access{{/str}}
+        </button>
+    </nav>
+
+    <!-- Tab panels -->
+    <div class="local-access-tabs-content">
+
+        <!-- COLOR & CONTRAST TAB -->
+        <div role="tabpanel"
+             id="panel-colors"
+             aria-labelledby="tab-colors"
+             data-panel="colors"
+             tabindex="0">
+
+            <div class="local-access-settings-group">
+                <label for="access-theme-grid">
+                    <strong>{{#str}}setting_theme_label, local_access{{/str}}</strong>
+                </label>
+                <p class="form-text text-muted">
+                    {{#str}}setting_theme_help, local_access{{/str}}
+                </p>
+
+                <div class="local-access-theme-grid" id="access-theme-grid" role="radiogroup" aria-label="{{#str}}setting_theme_label, local_access{{/str}}">
+                    {{#themes}}
+                    {{#enabled}}
+                    <div class="local-access-theme-option">
+                        <input type="radio"
+                               name="access-theme"
+                               id="access-theme-{{key}}"
+                               value="{{key}}"
+                               {{#selected}}checked{{/selected}}
+                               class="local-access-theme-radio">
+                        <label for="access-theme-{{key}}" class="local-access-theme-label">
+                            <div class="local-access-theme-preview" data-theme="{{key}}">
+                                <span class="local-access-theme-preview-text">Aa</span>
+                            </div>
+                            <span class="local-access-theme-name">{{name}}</span>
+                        </label>
+                    </div>
+                    {{/enabled}}
+                    {{/themes}}
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TEXT & SPACING TAB -->
+        <div role="tabpanel"
+             id="panel-text"
+             aria-labelledby="tab-text"
+             data-panel="text"
+             hidden
+             tabindex="0">
+
+            <!-- Font Size -->
+            <div class="local-access-settings-group">
+                <label for="access-font-size">
+                    <strong>{{#str}}setting_fontsize_label, local_access{{/str}}</strong>
+                </label>
+                <p class="form-text text-muted">
+                    {{#str}}setting_fontsize_help, local_access{{/str}}
+                </p>
+
+                <select id="access-font-size"
+                        name="access-font-size"
+                        class="form-select"
+                        aria-describedby="access-font-size-help">
+                    {{#fontsizes}}
+                    <option value="{{key}}" {{#selected}}selected{{/selected}}>
+                        {{name}}
+                    </option>
+                    {{/fontsizes}}
+                </select>
+            </div>
+
+            <!-- Line Spacing -->
+            <div class="local-access-settings-group">
+                <label for="access-line-spacing">
+                    <strong>{{#str}}setting_linespacing_label, local_access{{/str}}</strong>
+                </label>
+                <p class="form-text text-muted">
+                    {{#str}}setting_linespacing_help, local_access{{/str}}
+                </p>
+
+                <select id="access-line-spacing"
+                        name="access-line-spacing"
+                        class="form-select">
+                    {{#linespacings}}
+                    <option value="{{key}}" {{#selected}}selected{{/selected}}>
+                        {{name}}
+                    </option>
+                    {{/linespacings}}
+                </select>
+            </div>
+
+        </div>
+
+        <!-- SPECIAL FEATURES TAB -->
+        <div role="tabpanel"
+             id="panel-features"
+             aria-labelledby="tab-features"
+             data-panel="features"
+             hidden
+             tabindex="0">
+
+            <!-- Dyslexia Font -->
+            {{#dyslexiaEnabled}}
+            <div class="local-access-settings-group">
+                <div class="form-check">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="access-dyslexia-font"
+                           name="access-dyslexia-font"
+                           {{#currentPrefs.dyslexia_font}}checked{{/currentPrefs.dyslexia_font}}>
+                    <label class="form-check-label" for="access-dyslexia-font">
+                        <strong>{{#str}}setting_dyslexia_label, local_access{{/str}}</strong><br>
+                        <small class="text-muted">{{#str}}setting_dyslexia_help, local_access{{/str}}</small>
+                    </label>
+                </div>
+            </div>
+            {{/dyslexiaEnabled}}
+
+            <!-- Underline Links -->
+            <div class="local-access-settings-group">
+                <div class="form-check">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="access-underline-links"
+                           name="access-underline-links"
+                           {{#currentPrefs.underline_links}}checked{{/currentPrefs.underline_links}}>
+                    <label class="form-check-label" for="access-underline-links">
+                        <strong>{{#str}}setting_underline_label, local_access{{/str}}</strong><br>
+                        <small class="text-muted">{{#str}}setting_underline_help, local_access{{/str}}</small>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Enhanced Focus -->
+            <div class="local-access-settings-group">
+                <div class="form-check">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="access-enhanced-focus"
+                           name="access-enhanced-focus"
+                           {{#currentPrefs.enhanced_focus}}checked{{/currentPrefs.enhanced_focus}}>
+                    <label class="form-check-label" for="access-enhanced-focus">
+                        <strong>{{#str}}setting_focus_label, local_access{{/str}}</strong><br>
+                        <small class="text-muted">{{#str}}setting_focus_help, local_access{{/str}}</small>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <hr class="my-4">
+            <div class="d-grid gap-2">
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-action="reset-preferences">
+                    {{#str}}reset_to_defaults, local_access{{/str}}
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

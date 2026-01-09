@@ -1,0 +1,21 @@
+{{!
+    Accessibility toolbar button
+
+    Context variables:
+    * userid - Current user ID
+}}
+<div class="local-access-toolbar"
+     data-region="accessibility-toolbar"
+     role="region"
+     aria-label="{{#str}}toolbar_label, local_access{{/str}}">
+
+    <button type="button"
+            class="btn btn-icon local-access-toolbar-button"
+            id="local-access-toolbar-button"
+            data-action="open-accessibility-settings"
+            aria-label="{{#str}}open_settings, local_access{{/str}}"
+            title="{{#str}}open_settings, local_access{{/str}}">
+        <i class="fa fa-universal-access" aria-hidden="true"></i>
+        <span class="sr-only">{{#str}}open_settings, local_access{{/str}}</span>
+    </button>
+</div>
